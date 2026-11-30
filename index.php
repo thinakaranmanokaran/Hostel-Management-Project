@@ -2,8 +2,8 @@
 session_start();
 require 'config.inc.php';
 if(isset($_POST['login-submit'])){
-    $student_roll_no=$_POST['student_roll_no'];
-    $pwd=$_POST['pwd'];
+    $student_roll_no=mysqli_real_escape_string($conn, $_POST['student_roll_no']);
+    $pwd=mysqli_real_escape_string($conn, $_POST['pwd']);
     $s= "select * from  student where student_roll_no='$student_roll_no' and pwd= '$pwd'";   
    $qu= mysqli_query($conn, $s);
    if(mysqli_num_rows($qu)>0){
